@@ -1,4 +1,5 @@
 # PunPun Coffee (DTI 201 Full-Stack Project)
+**ผู้จัดทำ:** Purimpruch Khwandamrong (6809610121)
 
 เว็บแอปพลิเคชันสั่งเครื่องดื่มและจัดคิวรับแก้ว พัฒนาด้วย React + TypeScript + Express 5 + PostgreSQL (พร้อมโหมดทดลอง `USE_MEMORY_DB=true`)
 
