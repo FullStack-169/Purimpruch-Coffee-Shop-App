@@ -1,0 +1,23 @@
+{
+  "name": "campus-coffee-queue-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express 5 layered API for Campus Coffee Queue (DTI 201 Course Book)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/validation.test.js test/service.test.js",
+    "test:integration": "node --test test/api.integration.test.js",
+    "lint": "node --check src/server.js && node --check src/app.js && find src test -name '*.js' -exec node --check {} +"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "pg": "^8.14.1"
+  },
+  "engines": {
+    "node": ">=18.20.0"
+  }
+}
