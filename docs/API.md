@@ -32,3 +32,28 @@
 | PATCH | `/api/orders/:orderId` | Owner (cancel) / Staff | 200, 403, 404, 409 | เปลี่ยนสถานะตาม State Machine |
 | DELETE | `/api/orders/:orderId` | Owner/Staff | 204, 403, 404, 409 | ลบออเดอร์ที่ไม่ได้กำลังชง/พร้อมรับ |
 | GET | `/api/queue` | Public | 200 | กระดานคิวสาธารณะ (ไม่เปิดเผยอีเมลผู้ใช้) |
+
+
+## ตัวอย่างคำสั่งทดสอบ API ด้วย `curl` (สำหรับโชว์อาจารย์)
+
+```bash
+# 1. ตรวจสอบเซิร์ฟเวอร์ (Health Check)
+curl -i http://localhost:3001/health
+
+# 2. ดูรายการเมนู (Read + Filter + Pagination)
+curl "http://localhost:3001/api/drinks?category=coffee&limit=5"
+
+# 3. ทดสอบ Validation Error (RFC 9457 — ความหวานเกิน 100 ต้องได้ 422)
+curl -i -X POST http://localhost:3001/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{"drinkId":1,"customerName":"ทดสอบ","sweetness":150}'
+
+# 4. สั่งเครื่องดื่มพร้อม Idempotency-Key (ยิงซ้ำต้องได้ออเดอร์เดิม)
+curl -i -X POST http://localhost:3001/api/orders \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: demo-key-001" \
+  -d '{"drinkId":2,"customerName":"นภา","sweetness":50,"quantity":1}'
+
+# 5. ดูกระดานคิวสาธารณะ
+curl http://localhost:3001/api/queue
+```
